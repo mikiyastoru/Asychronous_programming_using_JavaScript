@@ -40,3 +40,44 @@ async function processCustomer() {
         console.log('Customer:', customer);
 
         if (customer.isGold) {
+            const movies = await getTopMovies();
+            console.log('Top movies:', movies);
+
+            await sendEmail(customer.email, movies);
+            console.log('Email sent...');
+        }
+    } catch (err) {
+        console.error('Error:', err.message);
+    }
+}
+
+// Simulate retrieving a customer from a database
+function getCustomer(id) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            resolve({ id: 1, name: "Yosef Mulugeta", isGold: true, email: "yosef@gmail.com" });
+        }, 2000);
+    });
+}
+
+// Simulate retrieving top movies
+function getTopMovies() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            resolve(['Movie1', 'Movie2', 'Movie3']);
+        }, 2000);
+    });
+}
+
+// Simulate sending an email
+function sendEmail(email, movies) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            console.log(`Sending email to ${email} with movies: ${movies.join(', ')}`);
+            resolve();
+        }, 2000);
+    });
+}
+
+// Run the async process
+processCustomer();
