@@ -10,13 +10,27 @@ console.log('Before');
 //     getRepositoriesFromGithub(user.githubUsername, getCommit);
 // }
 
-//Promise
-getUser(1)
- .then(user => getRepositoriesFromGithub(user.githubUsername))
- .then(repos => getCommits(repos[0]))
- .then(commits => console.log('Commits',commits[0]))
- .catch(err=> console.error('Error:',err.message));//handle errors
+//Promise-based approcah
+// getUser(1)
+//  .then(user => getRepositoriesFromGithub(user.githubUsername))
+//  .then(repos => getCommits(repos[0]))
+//  .then(commits => console.log('Commits',commits))
+//  .catch(err=> console.error('Error:',err.message));//handle errors
 
+ //Async and wait
+ async function displayCommits(){ 
+    try{
+        const user =await getUser(1);
+        const repos =await getRepositoriesFromGithub(user.githubUsername);
+        const commit=await getCommits(repos[0]);
+    }
+    catch(err){
+     console.log('Error', err.message);
+    }
+   
+ }
+ displayCommits();
+//  console.log(commits);
 
 
 // Helper function to simulate fetching repositories from GitHub
@@ -24,7 +38,8 @@ function getRepositoriesFromGithub(username) {
     return new Promise((resolve, reject)=>{
         setTimeout(() => {
             console.log(`Calling GitHub API for user: ${username}`);
-            resolve(['repo1', 'repo2', 'repo3']);
+            // resolve(['repo1', 'repo2', 'repo3']);
+            reject(new Error('Could not get the repos'));
         }, 2000);
     });  
 }
