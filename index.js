@@ -1,3 +1,5 @@
+
+//call back
 console.log('Before');
 
 // Start the asynchronous process
@@ -29,11 +31,15 @@ function displayCommits(commits) {
 console.log('After');
 
 // Simulating asynchronous operations
-function getUser(id, callback) {
-    setTimeout(() => {
-        console.log('Reading a user from a database...');
-        callback({ id: id, githubUsername: 'jossy' });
-    }, 2000);
+function getUser(id) {
+    return new Promise((resolve,rejct)=>{
+        //kick of come async work
+        setTimeout(() => {
+            console.log('Reading a user from a database...');
+            resolve({ id: id, githubUsername: 'jossy' });
+        }, 2000);
+    });
+    
 }
 
 function getCommits(repo, callback) {
@@ -42,3 +48,71 @@ function getCommits(repo, callback) {
         callback(['commit1', 'commit2', 'commit3']);
     }, 2000);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// //asychronous programming
+// console.log('Before');
+// getUser(1,getRepositories);
+// //   console.log('User',user);
+  
+//   //get repositore
+//   function getRepositories(user){
+//     getRepositories(user.githubUsername,getCommit);
+
+
+// }
+// function getCommit(repos){
+//     getCommits(repo, displayCommit);
+// }
+
+
+// function displayCommits(commits){
+//     console.log(repos);
+// }
+
+
+// //synchronous
+
+// // console.log('Before');
+// // const user=getUser(1);
+// // const repos=getRepositories(user.githubUsername);
+// // const commits=getCommits(repos[0]);
+// // console.log(user);
+// //schedule
+// console.log('After');
+
+// //pattern to deal with asyachronous programming
+
+// //callbacks
+// //Promises
+// //Async/awit
+// function getUser(id,callback){
+//     setTimeout(()=>{
+//         console.log('reading a user from a database...');
+//         callback({id:id,githubUsername:'jossy'});
+
+        
+//     },2000);
+// }
+
+
+// function getRepositories(username,callback){
+//     // getCommits()
+//     setTimeout(()=>{
+//         console.log('calling GIthub API');
+//         callback(['repo1','repo2','repo3']);
+//     },2000);
+
+// }
